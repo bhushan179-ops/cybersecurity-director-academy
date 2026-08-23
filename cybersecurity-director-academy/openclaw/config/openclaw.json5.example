@@ -1,0 +1,36 @@
+// STARTER EXAMPLE — validate with your installed OpenClaw version.
+// Prefer `openclaw agents add ...` and `openclaw config ...` commands,
+// then use this as a reference for the resulting structure.
+//
+// Do NOT copy secrets into this file.
+
+{
+  agents: {
+    defaults: {
+      workspace: "~/.openclaw/workspace-master-coach",
+    },
+
+    entries: {
+      "master-coach": {
+        default: true,
+        name: "Cybersecurity Director Master Coach",
+        workspace: "~/.openclaw/workspace-master-coach",
+      },
+
+      "cissp-coach": {
+        name: "CISSP Coach",
+        workspace: "~/.openclaw/workspace-cissp-coach",
+      },
+
+      "banking-simulator": {
+        name: "Banking Cybersecurity Simulator",
+        workspace: "~/.openclaw/workspace-banking-simulator",
+      },
+
+      "executive-examiner": {
+        name: "CISO Board Examiner",
+        workspace: "~/.openclaw/workspace-executive-examiner",
+      },
+    },
+  },
+}

@@ -1,0 +1,25 @@
+# OPTIONAL / EXPERIMENTAL.
+# Render Free web services are ephemeral and sleep when idle.
+# This file is intentionally NOT a durable OpenClaw production deployment.
+# Prefer OCI Always Free for persistent OpenClaw state.
+services:
+  - type: web
+    name: cyber-director-academy
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerCommand: >
+      sh -lc "mkdir -p /data/.openclaw /data/workspace &&
+      OPENCLAW_STATE_DIR=/data/.openclaw
+      OPENCLAW_WORKSPACE_DIR=/data/workspace
+      openclaw gateway --bind lan --port 10000 --allow-unconfigured"
+    healthCheckPath: /startupz
+    envVars:
+      - key: OPENCLAW_GATEWAY_PORT
+        value: "10000"
+      - key: OPENCLAW_STATE_DIR
+        value: /data/.openclaw
+      - key: OPENCLAW_WORKSPACE_DIR
+        value: /data/workspace
+      - key: OPENCLAW_GATEWAY_TOKEN
+        generateValue: true
